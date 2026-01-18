@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 첫 웹페이지</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            transition: all 0.3s ease;
+        }
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 50px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        body.dark-mode .container {
+            background: #1e1e1e;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        /* 다크모드 토글 스위치 */
+        .theme-switch {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .theme-switch span {
+            font-size: 1.2em;
+        }
+        .switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transition: 0.4s;
+            border-radius: 30px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background: linear-gradient(135deg, #2d3436, #636e72);
+        }
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-align: center;
+            transition: color 0.3s ease;
+        }
+        body.dark-mode h1 {
+            color: #a29bfe;
+        }
+        h2 {
+            color: #764ba2;
+            font-size: 1.5em;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: normal;
+            transition: color 0.3s ease;
+        }
+        body.dark-mode h2 {
+            color: #d4a5ff;
+        }
+        h3 {
+            color: #333;
+            font-size: 1.3em;
+            margin: 25px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+            transition: all 0.3s ease;
+        }
+        body.dark-mode h3 {
+            color: #eee;
+            border-bottom-color: #a29bfe;
+        }
+        p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+        body.dark-mode p {
+            color: #bbb;
+        }
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        li {
+            color: #555;
+            padding: 8px 0;
+            line-height: 1.6;
+            transition: color 0.3s ease;
+        }
+        body.dark-mode li {
+            color: #bbb;
+        }
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            margin: 30px 0;
+            border-radius: 2px;
+        }
+        body.dark-mode hr {
+            background: linear-gradient(to right, #a29bfe, #d4a5ff);
+        }
+        a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+        body.dark-mode a {
+            color: #a29bfe;
+        }
+        body.dark-mode a:hover {
+            color: #d4a5ff;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            transition: border-color 0.3s ease;
+        }
+        body.dark-mode .footer {
+            border-top-color: #444;
+        }
+        .footer em {
+            color: #764ba2;
+            font-size: 1.1em;
+            transition: color 0.3s ease;
+        }
+        body.dark-mode .footer em {
+            color: #d4a5ff;
+        }
+        .nav {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+        body.dark-mode .nav {
+            background: #2d2d2d;
+        }
+        .nav a {
+            margin: 0 15px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+        .nav a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            text-decoration: none;
+        }
+        body.dark-mode .nav a {
+            background: linear-gradient(135deg, #a29bfe, #d4a5ff);
+            color: #1e1e1e;
+        }
+        strong {
+            color: #667eea;
+            transition: color 0.3s ease;
+        }
+        body.dark-mode strong {
+            color: #a29bfe;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 다크모드 토글 스위치 -->
+        <div class="theme-switch">
+            <span>☀️</span>
+            <label class="switch">
+                <input type="checkbox" id="theme-toggle" onchange="toggleTheme()">
+                <span class="slider"></span>
+            </label>
+            <span>🌙</span>
+        </div>
+
+        <h1>안녕하세요!</h1>
+        <h2>나의 첫 웹페이지에 오신 것을 환영합니다</h2>
+
+        <nav class="nav">
+            <a href="html-tutorial.html">HTML 배우기</a>
+            <a href="airport-vocabulary.html">공항 영어</a>
+        </nav>
+
+        <hr>
+
+        <h3>자기소개</h3>
+        <p>저는 웹 개발을 배우고 있는 학생입니다.</p>
+        <p>이것은 제가 만든 <strong>첫 번째</strong> 웹페이지입니다!</p>
+
+        <h3>좋아하는 것들</h3>
+        <ul>
+            <li>프로그래밍</li>
+            <li>음악 듣기</li>
+            <li>게임하기</li>
+        </ul>
+
+        <h3>배우고 싶은 기술</h3>
+        <ol>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+        </ol>
+
+        <hr>
+
+        <h3>연락처</h3>
+        <p>이메일: <a href="mailto:example@email.com">example@email.com</a></p>
+
+        <div class="footer">
+            <em>감사합니다!</em>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark);
+        }
+
+        // 페이지 로드 시 저장된 테마 적용
+        window.onload = function() {
+            const isDark = localStorage.getItem('darkMode') === 'true';
+            if (isDark) {
+                document.body.classList.add('dark-mode');
+                document.getElementById('theme-toggle').checked = true;
+            }
+        }
+    </script>
+</body>
+</html>

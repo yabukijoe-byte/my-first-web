@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공항 영어 단어장</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            transition: all 0.3s ease;
+        }
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 50px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        body.dark-mode .container {
+            background: #1e1e1e;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        /* 다크모드 토글 스위치 */
+        .theme-switch {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .theme-switch span {
+            font-size: 1.2em;
+        }
+        .switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            transition: 0.4s;
+            border-radius: 30px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background: linear-gradient(135deg, #2d3436, #636e72);
+        }
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+        h1 {
+            color: #f5576c;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-align: center;
+            transition: color 0.3s ease;
+        }
+        h1::before {
+            content: "✈️ ";
+        }
+        h1::after {
+            content: " ✈️";
+        }
+        body.dark-mode h1 {
+            color: #ff7eb3;
+        }
+        h2 {
+            color: white;
+            font-size: 1.4em;
+            margin: 40px 0 20px 0;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        body.dark-mode h2 {
+            background: linear-gradient(135deg, #c44569, #a8385d);
+        }
+        h3 {
+            color: #f5576c;
+            font-size: 1.2em;
+            margin: 25px 0 15px 0;
+            padding-left: 15px;
+            border-left: 4px solid #f5576c;
+            transition: all 0.3s ease;
+        }
+        body.dark-mode h3 {
+            color: #ff7eb3;
+            border-left-color: #ff7eb3;
+        }
+        p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 10px;
+            text-align: center;
+            transition: color 0.3s ease;
+        }
+        body.dark-mode p {
+            color: #bbb;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        th {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        body.dark-mode th {
+            background: linear-gradient(135deg, #c44569, #a8385d);
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+        body.dark-mode td {
+            border-bottom-color: #333;
+            color: #bbb;
+        }
+        tr:nth-child(even) {
+            background: #fff5f7;
+        }
+        body.dark-mode tr:nth-child(even) {
+            background: #2a2a2a;
+        }
+        tr:hover {
+            background: #ffe4e9;
+        }
+        body.dark-mode tr:hover {
+            background: #333;
+        }
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, #f093fb, #f5576c);
+            margin: 30px 0;
+        }
+        body.dark-mode hr {
+            background: linear-gradient(to right, #c44569, #ff7eb3);
+        }
+        ul {
+            list-style: none;
+            margin: 20px 0;
+        }
+        ul li {
+            padding: 12px 20px;
+            margin: 8px 0;
+            background: linear-gradient(135deg, #fff5f7, #ffe4e9);
+            border-radius: 10px;
+            color: #555;
+            position: relative;
+            padding-left: 45px;
+            transition: all 0.3s ease;
+        }
+        body.dark-mode ul li {
+            background: linear-gradient(135deg, #2a2a2a, #333);
+            color: #bbb;
+        }
+        ul li::before {
+            content: "✓";
+            position: absolute;
+            left: 15px;
+            color: #f5576c;
+            font-weight: bold;
+        }
+        body.dark-mode ul li::before {
+            color: #ff7eb3;
+        }
+        strong {
+            color: #f5576c;
+            transition: color 0.3s ease;
+        }
+        body.dark-mode strong {
+            color: #ff7eb3;
+        }
+        .nav {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+        body.dark-mode .nav {
+            background: #2d2d2d;
+        }
+        .nav a {
+            margin: 0 15px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            border-radius: 20px;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+        .nav a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+        body.dark-mode .nav a {
+            background: linear-gradient(135deg, #c44569, #a8385d);
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            border-radius: 10px;
+            font-size: 1.3em;
+            transition: all 0.3s ease;
+        }
+        body.dark-mode .footer {
+            background: linear-gradient(135deg, #c44569, #a8385d);
+        }
+        .section-icon {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 다크모드 토글 스위치 -->
+        <div class="theme-switch">
+            <span>☀️</span>
+            <label class="switch">
+                <input type="checkbox" id="theme-toggle" onchange="toggleTheme()">
+                <span class="slider"></span>
+            </label>
+            <span>🌙</span>
+        </div>
+
+        <h1>공항 영어 단어장</h1>
+        <p style="font-size: 1.1em;">공항에서 자주 사용하는 영어 표현들을 모았습니다.</p>
+
+        <nav class="nav">
+            <a href="index.html">홈으로</a>
+            <a href="html-tutorial.html">HTML 배우기</a>
+        </nav>
+
+        <hr>
+
+        <h2><span class="section-icon">🏢</span>1. 공항 장소</h2>
+        <table>
+            <tr>
+                <th>영어</th>
+                <th>발음</th>
+                <th>한국어</th>
+            </tr>
+            <tr>
+                <td>Airport</td>
+                <td>에어포트</td>
+                <td>공항</td>
+            </tr>
+            <tr>
+                <td>Terminal</td>
+                <td>터미널</td>
+                <td>터미널</td>
+            </tr>
+            <tr>
+                <td>Gate</td>
+                <td>게이트</td>
+                <td>탑승구</td>
+            </tr>
+            <tr>
+                <td>Check-in counter</td>
+                <td>체크인 카운터</td>
+                <td>탑승 수속대</td>
+            </tr>
+            <tr>
+                <td>Boarding area</td>
+                <td>보딩 에어리어</td>
+                <td>탑승 대기 구역</td>
+            </tr>
+            <tr>
+                <td>Customs</td>
+                <td>커스텀스</td>
+                <td>세관</td>
+            </tr>
+            <tr>
+                <td>Immigration</td>
+                <td>이미그레이션</td>
+                <td>출입국 심사대</td>
+            </tr>
+            <tr>
+                <td>Baggage claim</td>
+                <td>배기지 클레임</td>
+                <td>수하물 찾는 곳</td>
+            </tr>
+            <tr>
+                <td>Duty-free shop</td>
+                <td>듀티프리 샵</td>
+                <td>면세점</td>
+            </tr>
+            <tr>
+                <td>Restroom / Toilet</td>
+                <td>레스트룸 / 토일렛</td>
+                <td>화장실</td>
+            </tr>
+            <tr>
+                <td>Currency exchange</td>
+                <td>커런시 익스체인지</td>
+                <td>환전소</td>
+            </tr>
+            <tr>
+                <td>Information desk</td>
+                <td>인포메이션 데스크</td>
+                <td>안내 데스크</td>
+            </tr>
+        </table>
+
+        <h2><span class="section-icon">🎫</span>2. 탑승 관련</h2>
+        <table>
+            <tr>
+                <th>영어</th>
+                <th>발음</th>
+                <th>한국어</th>
+            </tr>
+            <tr>
+                <td>Boarding pass</td>
+                <td>보딩 패스</td>
+                <td>탑승권</td>
+            </tr>
+            <tr>
+                <td>Passport</td>
+                <td>패스포트</td>
+                <td>여권</td>
+            </tr>
+            <tr>
+                <td>Ticket</td>
+                <td>티켓</td>
+                <td>항공권</td>
+            </tr>
+            <tr>
+                <td>Reservation</td>
+                <td>레저베이션</td>
+                <td>예약</td>
+            </tr>
+            <tr>
+                <td>Flight</td>
+                <td>플라이트</td>
+                <td>항공편</td>
+            </tr>
+            <tr>
+                <td>Departure</td>
+                <td>디파처</td>
+                <td>출발</td>
+            </tr>
+            <tr>
+                <td>Arrival</td>
+                <td>어라이벌</td>
+                <td>도착</td>
+            </tr>
+            <tr>
+                <td>Delayed</td>
+                <td>딜레이드</td>
+                <td>지연됨</td>
+            </tr>
+            <tr>
+                <td>Cancelled</td>
+                <td>캔슬드</td>
+                <td>취소됨</td>
+            </tr>
+            <tr>
+                <td>On time</td>
+                <td>온 타임</td>
+                <td>정시</td>
+            </tr>
+            <tr>
+                <td>Transfer / Transit</td>
+                <td>트랜스퍼 / 트랜짓</td>
+                <td>환승</td>
+            </tr>
+            <tr>
+                <td>Final destination</td>
+                <td>파이널 데스티네이션</td>
+                <td>최종 목적지</td>
+            </tr>
+        </table>
+
+        <h2><span class="section-icon">🧳</span>3. 수하물 관련</h2>
+        <table>
+            <tr>
+                <th>영어</th>
+                <th>발음</th>
+                <th>한국어</th>
+            </tr>
+            <tr>
+                <td>Baggage / Luggage</td>
+                <td>배기지 / 러기지</td>
+                <td>수하물</td>
+            </tr>
+            <tr>
+                <td>Carry-on bag</td>
+                <td>캐리온 백</td>
+                <td>기내 반입 가방</td>
+            </tr>
+            <tr>
+                <td>Checked baggage</td>
+                <td>체크드 배기지</td>
+                <td>위탁 수하물</td>
+            </tr>
+            <tr>
+                <td>Baggage tag</td>
+                <td>배기지 태그</td>
+                <td>수하물 태그</td>
+            </tr>
+            <tr>
+                <td>Overweight</td>
+                <td>오버웨이트</td>
+                <td>무게 초과</td>
+            </tr>
+            <tr>
+                <td>Fragile</td>
+                <td>프래자일</td>
+                <td>깨지기 쉬운</td>
+            </tr>
+            <tr>
+                <td>Lost baggage</td>
+                <td>로스트 배기지</td>
+                <td>분실 수하물</td>
+            </tr>
+        </table>
+
+        <h2><span class="section-icon">💺</span>4. 좌석 관련</h2>
+        <table>
+            <tr>
+                <th>영어</th>
+                <th>발음</th>
+                <th>한국어</th>
+            </tr>
+            <tr>
+                <td>Window seat</td>
+                <td>윈도우 시트</td>
+                <td>창가 좌석</td>
+            </tr>
+            <tr>
+                <td>Aisle seat</td>
+                <td>아일 시트</td>
+                <td>통로 좌석</td>
+            </tr>
+            <tr>
+                <td>Emergency exit</td>
+                <td>이머전시 엑시트</td>
+                <td>비상구</td>
+            </tr>
+            <tr>
+                <td>Economy class</td>
+                <td>이코노미 클래스</td>
+                <td>일반석</td>
+            </tr>
+            <tr>
+                <td>Business class</td>
+                <td>비즈니스 클래스</td>
+                <td>비즈니스석</td>
+            </tr>
+            <tr>
+                <td>First class</td>
+                <td>퍼스트 클래스</td>
+                <td>일등석</td>
+            </tr>
+            <tr>
+                <td>Seat belt</td>
+                <td>시트 벨트</td>
+                <td>안전벨트</td>
+            </tr>
+        </table>
+
+        <h2><span class="section-icon">💬</span>5. 자주 쓰는 표현</h2>
+
+        <h3>체크인할 때</h3>
+        <table>
+            <tr>
+                <th>영어</th>
+                <th>한국어</th>
+            </tr>
+            <tr>
+                <td>I'd like to check in.</td>
+                <td>체크인 하고 싶습니다.</td>
+            </tr>
+            <tr>
+                <td>Here's my passport.</td>
+                <td>여기 제 여권입니다.</td>
+            </tr>
+            <tr>
+                <td>Window seat, please.</td>
+                <td>창가 좌석으로 주세요.</td>
+            </tr>
+            <tr>
+                <td>Aisle seat, please.</td>
+                <td>통로 좌석으로 주세요.</td>
+            </tr>
+            <tr>
+                <td>How many bags can I check?</td>
+                <td>가방을 몇 개까지 맡길 수 있나요?</td>
+            </tr>
+        </table>
+
+        <h3>출입국 심사할 때</h3>
+        <table>
+            <tr>
+                <th>영어</th>
+                <th>한국어</th>
+            </tr>
+            <tr>
+                <td>What's the purpose of your visit?</td>
+                <td>방문 목적이 무엇입니까?</td>
+            </tr>
+            <tr>
+                <td>Sightseeing. / For tourism.</td>
+                <td>관광입니다.</td>
+            </tr>
+            <tr>
+                <td>Business trip.</td>
+                <td>출장입니다.</td>
+            </tr>
+            <tr>
+                <td>How long will you stay?</td>
+                <td>얼마나 머무를 예정입니까?</td>
+            </tr>
+            <tr>
+                <td>For 5 days. / About a week.</td>
+                <td>5일간요. / 약 일주일이요.</td>
+            </tr>
+            <tr>
+                <td>Where will you be staying?</td>
+                <td>어디서 머무실 예정입니까?</td>
+            </tr>
+            <tr>
+                <td>At a hotel. / At my friend's house.</td>
+                <td>호텔에요. / 친구 집이요.</td>
+            </tr>
+        </table>
+
+        <h3>길 물을 때</h3>
+        <table>
+            <tr>
+                <th>영어</th>
+                <th>한국어</th>
+            </tr>
+            <tr>
+                <td>Where is gate 10?</td>
+                <td>10번 게이트가 어디인가요?</td>
+            </tr>
+            <tr>
+                <td>Where is the restroom?</td>
+                <td>화장실이 어디인가요?</td>
+            </tr>
+            <tr>
+                <td>Where is the baggage claim?</td>
+                <td>수하물 찾는 곳이 어디인가요?</td>
+            </tr>
+            <tr>
+                <td>How do I get to Terminal 2?</td>
+                <td>터미널 2로 어떻게 가나요?</td>
+            </tr>
+        </table>
+
+        <h3>문제 상황</h3>
+        <table>
+            <tr>
+                <th>영어</th>
+                <th>한국어</th>
+            </tr>
+            <tr>
+                <td>I missed my flight.</td>
+                <td>비행기를 놓쳤어요.</td>
+            </tr>
+            <tr>
+                <td>My baggage is lost.</td>
+                <td>제 짐을 잃어버렸어요.</td>
+            </tr>
+            <tr>
+                <td>I can't find my baggage.</td>
+                <td>제 짐을 찾을 수가 없어요.</td>
+            </tr>
+            <tr>
+                <td>Can I change my flight?</td>
+                <td>항공편을 변경할 수 있나요?</td>
+            </tr>
+            <tr>
+                <td>Is my flight delayed?</td>
+                <td>제 비행기가 지연되었나요?</td>
+            </tr>
+        </table>
+
+        <h2><span class="section-icon">📢</span>6. 기내에서 듣는 표현</h2>
+        <table>
+            <tr>
+                <th>영어</th>
+                <th>한국어</th>
+            </tr>
+            <tr>
+                <td>Please fasten your seat belt.</td>
+                <td>안전벨트를 착용해 주세요.</td>
+            </tr>
+            <tr>
+                <td>We are now boarding.</td>
+                <td>지금 탑승 중입니다.</td>
+            </tr>
+            <tr>
+                <td>Please turn off electronic devices.</td>
+                <td>전자기기를 꺼주세요.</td>
+            </tr>
+            <tr>
+                <td>We will be landing shortly.</td>
+                <td>곧 착륙합니다.</td>
+            </tr>
+            <tr>
+                <td>Thank you for flying with us.</td>
+                <td>저희 항공사를 이용해 주셔서 감사합니다.</td>
+            </tr>
+        </table>
+
+        <h2><span class="section-icon">🔢</span>7. 유용한 숫자 표현</h2>
+        <table>
+            <tr>
+                <th>영어</th>
+                <th>한국어</th>
+            </tr>
+            <tr>
+                <td>Gate 15 (fifteen)</td>
+                <td>15번 게이트</td>
+            </tr>
+            <tr>
+                <td>Flight 702 (seven-oh-two)</td>
+                <td>702편</td>
+            </tr>
+            <tr>
+                <td>Departing at 3:30 PM</td>
+                <td>오후 3시 30분 출발</td>
+            </tr>
+            <tr>
+                <td>Arriving at 10:15 AM</td>
+                <td>오전 10시 15분 도착</td>
+            </tr>
+        </table>
+
+        <h2><span class="section-icon">📋</span>여행 체크리스트</h2>
+        <ul>
+            <li>여권 (Passport)</li>
+            <li>항공권 / 탑승권 (Ticket / Boarding pass)</li>
+            <li>비자 (Visa) - 필요한 경우</li>
+            <li>호텔 예약 확인서</li>
+            <li>여행자 보험</li>
+            <li>현금 / 신용카드</li>
+            <li>휴대폰 충전기</li>
+        </ul>
+
+        <div class="footer">
+            <strong>즐거운 여행 되세요! Have a nice trip! 🌍</strong>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark);
+        }
+
+        // 페이지 로드 시 저장된 테마 적용
+        window.onload = function() {
+            const isDark = localStorage.getItem('darkMode') === 'true';
+            if (isDark) {
+                document.body.classList.add('dark-mode');
+                document.getElementById('theme-toggle').checked = true;
+            }
+        }
+    </script>
+</body>
+</html>
